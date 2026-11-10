@@ -1,0 +1,391 @@
+{
+    "Pricing": {
+        "ButtonGroup": {
+            "Monthly": "Monthly",
+            "Yearly": "Yearly",
+            "Off": "Up to 10% Off"
+        },
+        "cards": {
+            "currentPlan": [
+                {
+                    "title": "Current Plan: Standard",
+                    "PiceingDscrptn": "Available AI Credits: 1000",
+                    "icon": "AccCurrentPlan",
+                    "backgroundColor": "#FBE9E9"
+                }
+            ],
+            "monthlyPlan": [
+                {
+                    "icon": "AccStarter",
+                    "title": "Standard",
+                    "description": "Small Solutions",
+                    "value": "$8",
+                    "discount": "0",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "1,000 AI credits a month",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "isPrimary": false,
+                    "HeadBtn": "$86.40/year (10% off)",
+                    "divider": true,
+                    "planType": "monthly"
+                },
+                {
+                    "icon": "AccGrowth",
+                    "title": "Advanced",
+                    "description": "Growth Solutions",
+                    "value": "$13",
+                    "discount": "0",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "2,000 AI credits a month",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "isDisable": false,
+                    "HeadBtn": "$140.40/year (10% off)",
+                    "divider": true,
+                    "planType": "monthly"
+                },
+                {
+                    "icon": "Accunlimited",
+                    "title": "Enterprise",
+                    "InnerCardHeader": "⭐ Most Popular",
+                    "description": "Complete Solutions",
+                    "value": "$18",
+                    "discount": "0",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "3,000 AI credits a month",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "HeadBtn": "$194.40/year (10% off)",
+                    "divider": true,
+                    "planType": "monthly"
+                },
+                {
+                    "icon": "Accunlimited",
+                    "title": "Unlimited",
+                    "InnerCardHeader": "",
+                    "description": "End-to-End Solutions",
+                    "value": "$49.99",
+                    "discount": "0",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "300,000 AI credits a month",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        },
+                        {
+                            "feature": "Dedicated account manager",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "HeadBtn": "$539.89/year (10% off)",
+                    "divider": true,
+                    "planType": "monthly"
+                }
+            ],
+            "yearlyPlan": [
+                {
+                    "icon": "AccStarter",
+                    "title": "Standard",
+                    "description": "Small Solutions",
+                    "value": "$7.20",
+                    "discount": "$8",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "12,000 AI credits a year",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "isPrimary": false,
+                    "HeadBtn": "Save 10%",
+                    "divider": true,
+                    "planType": "yearly"
+                },
+                {
+                    "icon": "AccGrowth",
+                    "title": "Advanced",
+                    "description": "Growth Solutions",
+                    "value": "$11.70",
+                    "discount": "$13",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "24,000 AI credits a year",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "isDisable": false,
+                    "HeadBtn": "Save 10%",
+                    "divider": true,
+                    "planType": "yearly"
+                },
+                {
+                    "icon": "Accunlimited",
+                    "title": "Enterprise",
+                    "InnerCardHeader": "⭐ Most Popular",
+                    "description": "Complete Solutions",
+                    "value": "$16.20",
+                    "discount": "$18",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "36,000 AI credits a year",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "HeadBtn": "Save 10%",
+                    "divider": true,
+                    "planType": "yearly"
+                },
+                {
+                    "icon": "Accunlimited",
+                    "title": "Unlimited",
+                    "InnerCardHeader": "",
+                    "description": "End-to-End Solutions",
+                    "value": "$44.99",
+                    "discount": "$49.99",
+                    "Month": "/month",
+                    "additionalText": "",
+                    "Checked": "AccCheckSolid",
+                    "features": [
+                        {
+                            "feature": "3,600,000 AI credits a year",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email and chat support",
+                            "available": true
+                        },
+                        {
+                            "feature": "Dedicated account manager",
+                            "available": true
+                        }
+                    ],
+                    "buttonText": "Subscribe",
+                    "HeadBtn": "$539.89/year",
+                    "divider": true,
+                    "planType": "yearly"
+                }
+            ],
+            "freePlan": [
+                {
+                    "icon": "AccFree",
+                    "title": "Free",
+                    "Checked": "AccCheckSolid",
+                    "description": "Every feature, 10 AI credits a month",
+                    "features": [
+                        {
+                            "feature": "10 AI credits a month",
+                            "available": true
+                        },
+                        {
+                            "feature": "Accessibility audits with saved reports",
+                            "available": true
+                        },
+                        {
+                            "feature": "Audit reports as PDF",
+                            "available": true
+                        },
+                        {
+                            "feature": "AI alt text for your Media Library",
+                            "available": true
+                        },
+                        {
+                            "feature": "Email support",
+                            "available": true
+                        }
+                    ],
+                    "isPrimary": false,
+                    "divider": true,
+                    "HeadBtn": "Subscribe",
+                    "FreeBtn": ""
+                }
+            ]
+        },
+        "MainTite": "Our customers success stories",
+        "Chooseplan": "Choose your plan"
+    },
+    "AltTag": {
+        "AltTagCards": [
+            {
+                "title": "Available Credits",
+                "col_name": "available_credits",
+                "ValueText": true,
+                "icon": "AccCredits",
+                "backgroundColor": "#D6CDEA",
+                "bannerLabel": "Remaining Credits"
+            },
+            {
+                "title": "Total Images",
+                "col_name": "total_images",
+                "ValueText": true,
+                "icon": "AccImage",
+                "backgroundColor": "#CBE4F9",
+                "bannerLabel": "Scanned Images"
+            },
+            {
+                "title": "Missing Alt Tags",
+                "col_name": "missing_alt_tags",
+                "ValueText": true,
+                "icon": "AccMissingTag",
+                "backgroundColor": "#CDF5F6",
+                "bannerLabel": "Fix Required"
+            }
+        ]
+    }
+}

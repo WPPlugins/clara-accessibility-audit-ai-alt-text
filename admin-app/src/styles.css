@@ -1,0 +1,492 @@
+/*
+ * Admin app styles.
+ *
+ * Two jobs: keep WordPress's admin CSS out of Polaris, and give the save bar a
+ * home. Polaris ships a full reset that assumes it owns the document; inside
+ * wp-admin it does not, so everything is confined to #clara-audit-admin-root and
+ * the few elements that have to escape it.
+ */
+
+/*
+ * Tailwind utilities only — no preflight, see tailwind.config.js.
+ *
+ * The ported settings screens are written against the Shopify app's Tailwind
+ * setup (`flex items-center`, `mb-4`, the toggle switch's arbitrary values), so
+ * the utilities have to exist for those pages to look right. Only the classes
+ * actually used are generated, which is a couple of kilobytes.
+ */
+@tailwind utilities;
+
+/*
+ * The three declarations preflight was carrying that the utilities need.
+ *
+ * Tailwind's `border` class sets `border-width: 1px` and nothing else; the
+ * `border-style: solid` that makes a width visible lives in preflight, along
+ * with a `border-width: 0` that stops every element inheriting the user
+ * agent's `medium` default once a style exists. With preflight off, `border`,
+ * `border-t`, `border-gray-200` and the rest computed to `0px none` — they
+ * rendered nothing at all, across eight files and about thirty places. The
+ * audit screen's card was one of them: a card with no edges.
+ *
+ * All three are needed together and none works alone. `border-style: solid` by
+ * itself would give every element the UA's medium width; `border-width: 0` by
+ * itself changes nothing. The pair is inert until a utility asks for a width,
+ * which is the point.
+ *
+ * The `:where()` is load-bearing, not decoration. Preflight's own selector is a
+ * bare `*` at specificity zero, which every utility class and every Polaris
+ * class outranks — that is the only reason `border-width: 0` does not defeat
+ * `.border`. Scoping it as `#clara-audit-admin-root *` raises it to (1,0,0),
+ * which beats both: the utilities kept computing to 0px, and Polaris lost the
+ * border on its own TextField backdrop. `:where(#clara-audit-admin-root) *`
+ * scopes it to this screen while contributing nothing to specificity, so the
+ * cascade behaves exactly as Tailwind intends.
+ *
+ * box-sizing is deliberately not restored: these screens already lay out
+ * correctly without it, and changing it now would move things that are right.
+ */
+:where(#clara-audit-admin-root) *,
+:where(#clara-audit-admin-root) *::before,
+:where(#clara-audit-admin-root) *::after {
+	border-width: 0;
+	border-style: solid;
+	border-color: #e5e7eb;
+}
+
+/* ------------------------------------------------------------------ *
+ * Containment
+ * ------------------------------------------------------------------ */
+
+/*
+ * WordPress gives `.wrap` an asymmetric margin — 10px 20px 0 2px — which is
+ * right for a screen made of its own headings and tables, and wrong for one
+ * that is a single application surface. Dropping it here lets the app own its
+ * own spacing rather than inheriting two left pixels and twenty right ones.
+ */
+.clara-audit-admin-page {
+	margin: 0;
+	padding: 0;
+}
+
+
+/*
+ * The screen's ground is painted on the body, not on the app's container.
+ *
+ * It used to be the other way round, with `min-height: calc(100vh - 32px)` on
+ * the container so its background reached the foot of the window rather than
+ * stopping where the content did and leaving a slightly different grey below.
+ * That worked, and it also meant a short screen — the dashboard, once the
+ * borrowed testimonials came off it — stretched itself to fill the window and
+ * then pushed WordPress's footer past the fold, so the page scrolled to reveal
+ * nothing at all.
+ *
+ * Painting the body instead has the same effect with none of that: the ground
+ * covers the window because the body always does, and the app is free to be
+ * exactly as tall as what is on it. `clara-audit-admin` is added by
+ * Clara_Audit_Admin_Menu::on_load(), so this touches no other admin screen.
+ */
+body.clara-audit-admin {
+	background: #f1f1f1;
+}
+
+#clara-audit-admin-root {
+	/*
+	 * WordPress sets 13px on #wpbody-content and Polaris sizes everything in
+	 * rem against a 16px root. Without this the whole app renders ~20% small.
+	 */
+	font-size: 14px;
+	line-height: 1.5;
+
+	/*
+	 * The same gutter on all four sides.
+	 *
+	 * Padding rather than margin, so the app's own background still reaches the
+	 * edges of the content area and the screen reads as one surface — a margin
+	 * would show wp-admin's grey around it and turn the whole app into a card
+	 * floating inside another card.
+	 *
+	 * The negative left margin cancels the 20px `#wpcontent` puts between the
+	 * admin sidebar and the content area. It has no counterpart on the right,
+	 * so leaving it in makes the left gutter twice the right one — which is
+	 * fine for a page of WordPress's own headings and tables, and visibly
+	 * lopsided for a full-width application surface.
+	 */
+	margin: 0 0 0 -20px;
+	padding: var(--clara-audit-gutter);
+
+	/* The body carries the ground — see above. One surface, no seam to hide. */
+	background: transparent;
+	box-sizing: border-box;
+}
+
+/*
+ * Polaris's document base (`html, body { font-family; color }`) is confined to
+ * the root by postcss.config.js, so it no longer reaches WordPress's chrome —
+ * and so it no longer reaches anything that inherits from <body> either. Modals
+ * and popovers render into Polaris's portal container; give it the two
+ * inherited properties it used to get from the body. Inside the root this
+ * repeats what it inherits anyway; anywhere else it is what keeps a modal in
+ * the app's typeface.
+ */
+#PolarisPortalsContainer {
+	font-family: var(--p-font-family-sans);
+	color: var(--p-color-text);
+}
+
+:root {
+	--clara-audit-gutter: 20px;
+}
+
+/* Narrow screens: wp-admin collapses its own chrome, so match it. */
+@media screen and (max-width: 782px) {
+	:root {
+		--clara-audit-gutter: 12px;
+	}
+}
+
+/*
+ * wp-admin styles buttons, inputs and tables globally by element selector, and
+ * those rules are specific enough to beat Polaris's class-based ones. Resetting
+ * the handful that actually collide is safer than an !important sweep.
+ */
+/*
+ * Polaris draws a button entirely with box-shadow.
+ *
+ * `.Polaris-Button` sets `border: none` and gets its outline, its bottom edge
+ * and its top highlight from three inset shadows in `--p-shadow-button`. Take
+ * the shadow away and a secondary button is white text-padding on a white
+ * card — which is exactly what "Test Voice" had become: present, focusable,
+ * clickable, and invisible.
+ *
+ * This rule used to apply to every button here, on the premise stated above
+ * that wp-admin styles buttons by element selector. Measured against this
+ * install, it does not: WordPress styles `.wp-core-ui .button`, and neither
+ * wp-includes/css/buttons.css nor any of the eight admin colour schemes has a
+ * rule matching a bare <button>. A Polaris button rendered outside this root
+ * keeps its shadow; inside, this rule was the only thing removing it.
+ *
+ * Narrowed rather than deleted: it costs one :not() to keep the guard for any
+ * non-Polaris button, in case a future WordPress does what this assumed.
+ */
+#clara-audit-admin-root button:not([class*="Polaris-"]) {
+	box-shadow: none;
+}
+
+#clara-audit-admin-root input[type="text"],
+#clara-audit-admin-root input[type="number"],
+#clara-audit-admin-root input[type="search"],
+#clara-audit-admin-root input[type="email"],
+#clara-audit-admin-root input[type="url"],
+#clara-audit-admin-root textarea,
+#clara-audit-admin-root select {
+	box-shadow: none;
+	border-radius: inherit;
+	min-height: 0;
+	line-height: inherit;
+	font-size: inherit;
+	color: inherit;
+	background-color: transparent;
+}
+
+/*
+ * The reset above answers wp-admin with `0` and `inherit`, and for box-shadow,
+ * radius and colour that is right. For the four properties that decide how tall
+ * a field is, it collapsed them.
+ *
+ * Polaris asks for min-height 2rem, line-height 1.5rem, font-size 1rem and
+ * padding .375rem/.75rem on `.Polaris-TextField__Input` — one class, so
+ * specificity (0,1,0). wp-admin styles the same input with `input[type="text"]`
+ * at (0,1,1) and wins, which is why the reset exists; but the reset then wins
+ * over both at (1,1,1) and says min-height 0 and line-height inherit. What
+ * stayed from wp-admin was `padding: 0 8px`, whose vertical half nothing
+ * replaced: Polaris only re-declares padding-left and padding-right.
+ *
+ * So a single-line field came out 22px tall with no space above or below its
+ * text. Multi-line ones were fine, which is why this went unnoticed — the
+ * Custom CSS box looked normal while every input beside it did not.
+ *
+ * Only the height is restored here. Polaris's 1rem font would make these fields
+ * 16px against their own 13px labels, and the surrounding admin is deliberately
+ * on wp-admin's scale; keeping line-height inherited puts the field at 34px,
+ * which is what the rest of wp-admin uses anyway.
+ *
+ * `select` is left out on purpose: Polaris draws its own control there and it
+ * measures correctly as things stand.
+ */
+#clara-audit-admin-root input[type="text"],
+#clara-audit-admin-root input[type="number"],
+#clara-audit-admin-root input[type="search"],
+#clara-audit-admin-root input[type="email"],
+#clara-audit-admin-root input[type="url"],
+#clara-audit-admin-root textarea {
+	min-height: var(--pg-control-height);
+	padding-block: var(--p-space-150);
+}
+
+#clara-audit-admin-root input[type="checkbox"],
+#clara-audit-admin-root input[type="radio"] {
+	/* wp-admin draws its own checkbox; Polaris draws one too, and both showing
+	   up at once is the classic symptom. */
+	appearance: none;
+	-webkit-appearance: none;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	margin: 0;
+	min-width: 0;
+	min-height: 0;
+}
+
+#clara-audit-admin-root a:focus {
+	box-shadow: none;
+}
+
+/* WordPress's admin notices land inside our screen and break the layout. */
+.clara-audit-admin-page .notice:not(.clara-audit-keep),
+.clara-audit-admin-page .updated:not(.clara-audit-keep),
+.clara-audit-admin-page .error:not(.clara-audit-keep) {
+	display: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Save bar
+ * ------------------------------------------------------------------ */
+
+/*
+ * The portal target, and the thing that actually sticks.
+ *
+ * Two jobs, and they are the reason this element is styled at all rather
+ * than being a bare wrapper.
+ *
+ * **It sticks, so the bar does not have to.** A sticky element can only stick
+ * within its parent, and a wrapper that hugs the bar gives it nowhere to go —
+ * this was 52px tall, exactly the bar, and the bar scrolled straight out of
+ * the viewport. Sticking the wrapper instead puts the tall thing
+ * (#clara-audit-admin-root) one level up, where a sticky child needs it.
+ *
+ * **It carries the page background, with room on both sides.** Stuck at the
+ * top with nothing around it, the bar sat flush against the WordPress admin
+ * bar — both black, reading as one slab — and the content scrolling behind it
+ * met its lower edge with no gap, so cards appeared sliced. The padding is
+ * what a merchant sees as breathing room, and the background is what hides
+ * the content before it reaches either edge.
+ *
+ * The colour is wp-admin’s own body background, measured rather than assumed:
+ * every element between here and <body> is transparent, and <body> computes to
+ * rgb(241, 241, 241). If a future WordPress changes it, this shows up as a
+ * faint band around the bar rather than as anything broken.
+ */
+#clara-audit-savebar-slot {
+	position: sticky;
+	top: 32px; /* the WordPress admin bar, which is fixed and stays interactive */
+	z-index: 100; /* above the cards it scrolls over, below Polaris’s overlays */
+
+	padding-block: 12px;
+	background: #f1f1f1;
+
+	/* Padding already supplies 12px of it, so the gap to the first card is the
+	   same gutter as everywhere else. */
+	margin-bottom: max(0px, calc(var(--clara-audit-gutter) - 12px));
+}
+
+/*
+ * The slot outlives the bar — React portals into it, so it is created once and
+ * stays — and with a background and 12px of padding on each side, an empty one
+ * is a 24px grey stripe across the top of every screen, all the time. The bar
+ * appears on three screens out of nine and only once something has been
+ * edited, so that stripe would be wrong almost always.
+ *
+ * `:empty` is exact here: the portal either renders the bar into this element
+ * or renders nothing, and there is no text node either way.
+ */
+#clara-audit-savebar-slot:empty {
+	display: none;
+}
+
+/*
+ * The bar itself is just a box now. Sticky moved to the slot above, and with
+ * it the z-index and the offset — keeping any of it here would have made two
+ * nested positioned elements arguing about the same 32px.
+ *
+ * Left and width are not set anywhere: the slot is a block inside the content
+ * column, so both come from the column. That is what makes the folded menu,
+ * the auto-folded menu and the off-canvas one need no media queries — measured
+ * at left 180 / width 1326 expanded and left 56 / width 1450 folded, with
+ * nothing in this file mentioning either.
+ */
+.clara-audit-savebar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+
+	padding: 12px 20px;
+	border-radius: 8px;
+	background: #1a1a1a;
+	color: #fff;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/*
+ * The slot takes its own space, so the page moves down by its height the
+ * moment the bar appears. Fading it in says that happened on purpose; a jump
+ * of 76px under the cursor does not.
+ *
+ * Opacity only. This began as a 6px slide, and a transform on a sticky
+ * element does not wash out the way it does on a static one: the bar settled
+ * at 26px against a `top` of 32px and stayed there, holding
+ * `matrix(1, 0, 0, 1, 0, -6)` long after the animation should have ended.
+ * Nothing about the entrance was worth debugging that for.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.clara-audit-savebar {
+		animation: clara-audit-savebar-in 140ms ease-out;
+	}
+
+	@keyframes clara-audit-savebar-in {
+		from { opacity: 0; }
+		to   { opacity: 1; }
+	}
+}
+
+.clara-audit-savebar__message {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.clara-audit-savebar__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/*
+ * The two buttons, recoloured for a black bar.
+ *
+ * Polaris dresses these for a white page: Save is its primary variant, which
+ * is rgb(48, 48, 48) — near-black on the bar’s #1a1a1a, so the one button a
+ * merchant is looking for was the one they could not see. Discard came
+ * through as the white secondary, which read as the important one.
+ *
+ * So they swap roles: Save takes the white, which is the strongest thing
+ * available against black, and Discard takes red — a colour, not a shade, so
+ * the two are told apart by more than lightness.
+ *
+ * Specificity is enough without `!important`: Polaris’s own rules are a
+ * single class, and every selector here adds the bar’s.
+ */
+.clara-audit-savebar .Polaris-Button--variantPrimary {
+	background: #ffffff;
+	color: #1a1a1a;
+	box-shadow: none;
+}
+
+.clara-audit-savebar .Polaris-Button--variantPrimary:hover {
+	background: #e8e8e8;
+	color: #1a1a1a;
+}
+
+.clara-audit-savebar .Polaris-Button--variantPrimary:active {
+	background: #d4d4d4;
+}
+
+/*
+ * #d72c0d is Polaris’s own critical red, so it is not a colour invented for
+ * this bar. White on it measures 4.9:1, which clears AA for the size these
+ * buttons are — worth being exact about on an accessibility plugin’s own UI.
+ */
+.clara-audit-savebar .Polaris-Button--variantSecondary {
+	background: #d72c0d;
+	color: #ffffff;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.clara-audit-savebar .Polaris-Button--variantSecondary:hover {
+	background: #bc2200;
+	color: #ffffff;
+}
+
+.clara-audit-savebar .Polaris-Button--variantSecondary:active {
+	background: #a21b00;
+}
+
+/*
+ * Polaris’s focus ring is drawn for a light page and disappears here. White,
+ * outside the button, works against both fills and against the bar.
+ */
+.clara-audit-savebar .Polaris-Button:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 2px;
+}
+
+/*
+ * Save spends the length of a request disabled, and a white button that has
+ * stopped responding should say so rather than look ready.
+ */
+.clara-audit-savebar .Polaris-Button:disabled,
+.clara-audit-savebar .Polaris-Button[aria-disabled="true"] {
+	opacity: 0.6;
+}
+
+/* wp-admin gives the admin bar 46px here, and takes the menu off-canvas. */
+@media screen and (max-width: 782px) {
+	#clara-audit-savebar-slot {
+		top: 46px;
+	}
+
+	.clara-audit-savebar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+	}
+}
+
+/* And below this the admin bar stops being fixed, so there is nothing to clear. */
+@media screen and (max-width: 600px) {
+	#clara-audit-savebar-slot {
+		top: 0;
+	}
+}
+/* ------------------------------------------------------------------ *
+ * Feature cards
+ * ------------------------------------------------------------------ */
+
+/*
+ * Put the buttons on one line across a row of cards.
+ *
+ * The cards were already the same height — they are grid items and the grid
+ * stretches them — so the ragged edge was inside: each card stacked its
+ * content from the top and the button landed wherever the description stopped.
+ * A one-line description therefore sat its button 21px above a two-line one,
+ * and whether that happened at all depended on the column width. Measured on
+ * the dashboard’s three cards, the buttons diverge between 420px and 480px per
+ * column and agree either side of it, which is exactly the sort of bug that
+ * looks like it is not there until somebody opens a laptop.
+ *
+ * So: make the card a column, and let the feet take the slack. Height has to
+ * be passed down explicitly because Polaris wraps the Card in a bevel element
+ * between the grid item and the padded box — hence two levels rather than one.
+ * Addressed by position rather than by Polaris’s own class names, which are
+ * internal and change between versions; the bevel is this wrapper’s only
+ * child, and the padded box is the bevel’s only child.
+ */
+.clara-audit-card,
+.clara-audit-card > *,
+.clara-audit-card > * > * {
+	height: 100%;
+}
+
+.clara-audit-card > * > * {
+	display: flex;
+	flex-direction: column;
+}
+
+/*
+ * The slack goes here. On a card whose content already fills the height this
+ * is worth nothing, which is the point — nothing moves on the cards that were
+ * never wrong.
+ */
+.clara-audit-card__actions {
+	margin-top: auto;
+}

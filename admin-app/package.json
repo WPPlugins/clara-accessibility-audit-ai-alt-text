@@ -1,0 +1,32 @@
+{
+  "name": "clara-audit-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Admin interface for the Clara Accessibility Audit & AI Alt Text WordPress plugin. Built output is committed to ../assets/build so the plugin ships without a build step.",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build && vite build --config vite.pdf.config.js",
+    "build:admin": "vite build",
+    "build:pdf": "vite build --config vite.pdf.config.js"
+  },
+  "dependencies": {
+    "@shopify/polaris": "^13.9.2",
+    "@shopify/polaris-icons": "^9.3.1",
+    "i18next": "^24.2.2",
+    "i18next-browser-languagedetector": "^8.0.4",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.4.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.6.0",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^3.4.19",
+    "vite": "^6.1.0"
+  }
+}

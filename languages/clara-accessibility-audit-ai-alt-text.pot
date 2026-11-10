@@ -1,0 +1,282 @@
+# Copyright (C) Accessify
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Accessify 1.0.0\n"
+"Report-Msgid-Bugs-To: https://accessify.app/support\n"
+"POT-Creation-Date: 2026-10-30 06:16+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: tools/make-pot.php\n"
+"X-Domain: clara-accessibility-audit-ai-alt-text\n"
+
+#. translators: 1: post type name, 2: number shown.
+#: includes/services/class-clara-audit-audit-service.php:432
+msgid "%1$s (first %2$d — search to narrow)"
+msgstr ""
+
+#. translators: %d: number of images.
+#: includes/rest/class-clara-audit-rest-admin.php:588
+msgid "%d already had alt text and was left as it is."
+msgid_plural "%d already had alt text and were left as they are."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of images.
+#: includes/services/class-clara-audit-alt-text-service.php:237
+msgid "%d image already has alt text. Use Regenerate on the row to replace it."
+msgid_plural "All %d images already have alt text. Use Regenerate on a row to replace one."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of images.
+#: includes/rest/class-clara-audit-rest-admin.php:579
+msgid "%d image queued. Generating now…"
+msgid_plural "%d images queued. Generating now…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of reports.
+#: includes/rest/class-clara-audit-rest-admin.php:457
+msgid "%d report deleted."
+msgid_plural "%d reports deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:124
+msgid "AI Image Alt Text"
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:597
+msgid "Accessify could not describe that image."
+msgstr ""
+
+#. translators: 1: the audited URL, 2: the reason reported by the audit service.
+#: includes/services/class-clara-audit-audit-service.php:118
+msgid "Accessify could not load %1$s to audit it (%2$s). The page has to be reachable from the public internet — a site that is still local, private, or behind a login cannot be audited. No credits were used."
+msgstr ""
+
+#. translators: %s: the audited URL.
+#: includes/services/class-clara-audit-audit-service.php:124
+msgid "Accessify could not load %s to audit it. The page has to be reachable from the public internet. No credits were used."
+msgstr ""
+
+#: includes/services/class-clara-audit-license-service.php:365
+msgid "Accessify has not been able to check your licence for two weeks. Check that your site can reach accessify.app."
+msgstr ""
+
+#: includes/services/class-clara-audit-cloud-client.php:211
+msgid "Accessify is busy right now. This will be retried."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/services/class-clara-audit-cloud-client.php:192
+msgid "Accessify is temporarily unavailable (HTTP %d)."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/services/class-clara-audit-cloud-client.php:221
+msgid "Accessify refused the request (HTTP %d)."
+msgstr ""
+
+#: includes/services/class-clara-audit-cloud-client.php:231
+msgid "Accessify returned a response this plugin could not read."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:652
+msgid "Alt text saved."
+msgstr ""
+
+#. translators: 1: credits required, 2: credits remaining.
+#: includes/services/class-clara-audit-audit-service.php:59
+msgid "An audit costs %1$d credits and you have %2$d left this month. Upgrade for more."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:120
+msgid "Audit & Reports"
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-notices.php:72
+msgid "Audit reports and AI alt text need these tables. Until they exist, those screens will stay empty and nothing will be recorded."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:525
+msgid "Choose a page to audit."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:57
+msgid "Clara Accessibility"
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:56
+msgid "Clara Accessibility Audit & AI Alt Text"
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-notices.php:71
+msgid "Clara Accessibility Audit & AI Alt Text could not create its database tables"
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:188
+msgid "Clara Accessibility Audit & AI Alt Text needs JavaScript enabled."
+msgstr ""
+
+#. translators: %s: underlying error message.
+#: includes/services/class-clara-audit-cloud-client.php:177
+msgid "Could not reach Accessify (%s)."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:68 includes/admin/class-clara-audit-admin-menu.php:69
+msgid "Dashboard"
+msgstr ""
+
+#: includes/services/class-clara-audit-license-service.php:270
+msgid "Enter your licence key."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:357
+msgid "Home page"
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:507
+msgid "Images fetched successfully."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:773
+msgid "Licence activated."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:761
+msgid "Licence removed from this site."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:564
+msgid "No image was sent."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:365
+msgid "Pages"
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:128
+msgid "Plans & Licence"
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:366
+msgid "Posts"
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:370
+msgid "Products"
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:221
+msgid "Select at least one image."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:445
+msgid "Select at least one report to delete."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:354
+msgid "Site"
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:365
+msgid "That image is no longer in the Media Library."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:570
+msgid "That image is too large to describe."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:455
+msgid "That is not an image in this site’s Media Library."
+msgstr ""
+
+#: includes/services/class-clara-audit-license-service.php:289
+msgid "That licence key was not accepted."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:409
+msgid "That report no longer exists."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-assets.php:280
+msgid "The Clara Accessibility Audit & AI Alt Text admin interface has not been built yet."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:88
+msgid "The audit did not complete. Try again in a moment."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:416
+msgid "The model did not describe this image."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:627
+msgid "This image could not be read from disk."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:636
+msgid "This image is too large to describe. Regenerate its thumbnails and try again."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:524
+msgid "This image was left unfinished and its credit has been returned."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:525
+msgid "This image was left unfinished. Try it again."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:659
+msgid "This image’s file is missing from the uploads folder."
+msgstr ""
+
+#: includes/services/class-clara-audit-license-service.php:263
+msgid "This site's licence key is set in wp-config.php. Change it there."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-notices.php:74
+msgid "This usually means the database user for this site cannot create tables, or a security plugin is blocking it. Your host can confirm which."
+msgstr ""
+
+#: includes/services/class-clara-audit-alt-text-service.php:263
+msgid "Those images are already being worked on."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-notices.php:97
+msgid "Try again"
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:523
+msgid "Usage summary fetched successfully."
+msgstr ""
+
+#: includes/services/class-clara-audit-audit-service.php:537
+msgid "You can only audit pages on this site."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-menu.php:177
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/admin/class-clara-audit-admin-notices.php:108
+msgid "You do not have permission to do that."
+msgstr ""
+
+#. translators: %d: credits remaining.
+#: includes/services/class-clara-audit-alt-text-service.php:254
+msgid "You have %d AI credits left this month. Upgrade for more."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:743
+msgid "Your settings, audit reports and alt-text history will be deleted if you delete the plugin."
+msgstr ""
+
+#: includes/rest/class-clara-audit-rest-admin.php:744
+msgid "Your settings, audit reports and alt-text history will be kept if you delete the plugin."
+msgstr ""
