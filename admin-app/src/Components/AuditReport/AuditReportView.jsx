@@ -269,9 +269,11 @@ const AuditReportView = ({ report, onBack, backLabel = "Back" }) => {
                     </span>
                   </div>
                 </div>
-                <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">
-                  Performance Score
-                  <div className="absolute w-2 h-2 bg-gray-800 transform rotate-45 -bottom-1 left-1/2 -translate-x-1/2"></div>
+                {/* Anchored to the ring's right edge: centred, it reached past the
+                    card and gave the whole screen a horizontal scrollbar. */}
+                <div className="absolute -top-8 right-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-2 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap">
+                  Accessibility score
+                  <div className="absolute w-2 h-2 bg-gray-800 transform rotate-45 -bottom-1 right-6"></div>
                 </div>
               </div>
             </div>

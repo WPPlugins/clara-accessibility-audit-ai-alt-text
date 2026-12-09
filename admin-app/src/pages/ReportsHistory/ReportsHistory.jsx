@@ -274,7 +274,7 @@ const ReportsHistory = ({ reports = {}, filters = {}, planDetail, initialView = 
                   <Grid.Cell>
                     <TextField
                       label="Search URL"
-                      placeholder="e.g. shopify.com"
+                      placeholder="e.g. /contact/"
                       value={search}
                       onChange={setSearch}
                       onKeyDown={handleSearchKey}

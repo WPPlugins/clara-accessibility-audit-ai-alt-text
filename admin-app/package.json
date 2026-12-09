@@ -1,6 +1,6 @@
 {
   "name": "clara-audit-admin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Admin interface for the Clara Accessibility Audit & AI Alt Text WordPress plugin. Built output is committed to ../assets/build so the plugin ships without a build step.",
