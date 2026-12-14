@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, alt text, ai alt text, wcag
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -188,6 +188,9 @@ Press **Contact us** inside the plugin to chat with us, or post in the [support 
 
 == Changelog ==
 
+= 1.0.2 =
+* Support chats started from Clara are now labelled as coming from the WordPress plugin, so our team can find and answer them sooner.
+
 = 1.0.1 =
 * The search box on the reports screen now gives an example from your own site.
 * The tooltip on a report's score now says it is the accessibility score, and no longer adds a horizontal scrollbar to the screen.
@@ -196,6 +199,9 @@ Press **Contact us** inside the plugin to chat with us, or post in the [support 
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Support chats are now labelled as coming from the WordPress plugin.
 
 = 1.0.1 =
 Small wording and layout fixes on the audit report screens.

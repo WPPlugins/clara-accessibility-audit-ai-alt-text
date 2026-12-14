@@ -297,6 +297,7 @@ function bootCrisp() {
   configuring = true;
 
   window.$crisp = window.$crisp || [];
+  window.$crisp.push(["set", "session:segments", [["accessify", "accessify-wordpress"]]]);
   window.CRISP_WEBSITE_ID = support.crispWebsiteId;
 
   /*

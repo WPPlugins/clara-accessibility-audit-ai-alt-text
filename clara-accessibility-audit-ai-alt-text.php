@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Clara Accessibility Audit & AI Alt Text
  * Description:       Audit your pages for accessibility problems and write AI alt text for the images in your Media Library.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Accessify
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
  */
 
 /** Plugin version. Also used as the admin-asset cache buster. */
-define( 'CLARA_AUDIT_VERSION', '1.0.1' );
+define( 'CLARA_AUDIT_VERSION', '1.0.2' );
 
 /**
  * Schema version.
